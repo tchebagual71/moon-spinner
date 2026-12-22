@@ -141,7 +141,7 @@ export async function onRequest(context: PagesContext): Promise<Response> {
     const init: CfRequestInit = {
       method: 'GET',
       headers: { Accept: 'image/jpeg,image/*;q=0.8' },
-      redirect: 'error',
+      redirect: 'manual', // Workers only support 'follow' and 'manual'; a 3xx then fails the 200 check below
       signal: controller.signal,
       cf: {
         cacheEverything: true,
